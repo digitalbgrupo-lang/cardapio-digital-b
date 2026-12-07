@@ -1,0 +1,1466 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Cardápio Digital — Template do Cliente</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #faf6f1;
+        --surface: #ffffff;
+        --surface-2: #f3ece3;
+        --ink: #221c16;
+        --muted: #71645a;
+        --line: #e6dbcd;
+        --brand: #b23a24;
+        --brand-dark: #93301e;
+        --brand-soft: #f9e9e3;
+        --wa: #128c4b;
+        --wa-dark: #0d7340;
+        --gold: #b97f16;
+        --danger: #b3261e;
+        --shadow: 0 10px 30px rgba(60, 35, 15, .12);
+        --radius: 16px;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #17120e;
+          --surface: #231c16;
+          --surface-2: #2c241c;
+          --ink: #f4ede3;
+          --muted: #b8a894;
+          --line: #3d332a;
+          --brand: #e0684c;
+          --brand-dark: #c8502f;
+          --brand-soft: #3c231b;
+          --wa: #2fbf71;
+          --wa-dark: #25a55f;
+          --gold: #d9a441;
+          --danger: #f08379;
+          --shadow: 0 10px 30px rgba(0, 0, 0, .45);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        font-size: 16px;
+        line-height: 1.5;
+        -webkit-font-smoothing: antialiased;
+      }
+      h1, h2, h3, .serif { font-family: Georgia, "Iowan Old Style", "Times New Roman", serif; }
+      button, input, textarea, select { font: inherit; color: inherit; }
+      button { cursor: pointer; }
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.75rem; }
+      .wrap { max-width: 720px; margin: 0 auto; padding: 0 16px 120px; }
+      .hidden { display: none !important; }
+
+      /* ---------- Buttons ---------- */
+      .btn {
+        display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+        border: 1px solid transparent; border-radius: 12px;
+        padding: 10px 18px; font-weight: 650; font-size: 15px;
+        background: var(--surface-2); color: var(--ink);
+        transition: background .15s ease, transform .1s ease;
+        text-decoration: none; min-height: 48px;
+      }
+      .btn:active { transform: scale(.98); }
+      .btn-primary { background: var(--brand); color: #fff; }
+      .btn-primary:hover { background: var(--brand-dark); }
+      .btn-wa { background: var(--wa); color: #fff; }
+      .btn-wa:hover { background: var(--wa-dark); }
+      .btn-outline { background: transparent; border-color: var(--line); }
+      .btn-ghost { background: transparent; }
+      .btn-danger { background: transparent; color: var(--danger); border-color: var(--line); }
+      .btn-block { width: 100%; }
+      .btn-sm { min-height: 40px; padding: 6px 12px; font-size: 14px; border-radius: 10px; }
+      .icon-btn {
+        display: inline-flex; align-items: center; justify-content: center;
+        width: 44px; height: 44px; border-radius: 12px; border: 1px solid var(--line);
+        background: var(--surface); color: var(--ink); flex: none;
+      }
+      .icon-btn svg { width: 20px; height: 20px; }
+
+      /* ---------- Fields ---------- */
+      label.field { display: block; margin-bottom: 16px; }
+      label.field > span { display: block; font-weight: 650; font-size: 14px; margin-bottom: 6px; }
+      label.field > small { display: block; color: var(--muted); font-size: 13px; margin-top: 5px; }
+      .input, textarea.input {
+        width: 100%; border: 1.5px solid var(--line); border-radius: 12px;
+        background: var(--surface); padding: 12px 14px; font-size: 16px;
+      }
+      .input:focus { outline: 2px solid var(--brand); outline-offset: 0; border-color: var(--brand); }
+      textarea.input { min-height: 84px; resize: vertical; }
+      .error-box {
+        background: var(--brand-soft); color: var(--danger);
+        border: 1px solid var(--danger); border-radius: 12px;
+        padding: 10px 14px; font-size: 14px; margin-bottom: 16px;
+      }
+
+      /* ---------- Setup ---------- */
+      .setup-shell { min-height: 100dvh; display: flex; align-items: flex-start; justify-content: center; padding: 32px 16px 64px; }
+      .setup-card { width: 100%; max-width: 480px; background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 28px 24px; box-shadow: var(--shadow); }
+      .setup-card h1 { font-size: 27px; line-height: 1.2; margin: 0 0 8px; }
+      .setup-card p.lead { color: var(--muted); margin: 0 0 22px; font-size: 15px; }
+      .setup-steps { display: flex; gap: 6px; margin-bottom: 22px; }
+      .setup-steps i { flex: 1; height: 5px; border-radius: 99px; background: var(--brand); display: block; }
+      .setup-steps i.off { background: var(--line); }
+
+      /* ---------- Menu header ---------- */
+      .menu-head { text-align: center; padding: 34px 8px 6px; }
+      .menu-head h1 { font-size: 34px; line-height: 1.15; margin: 0 0 6px; font-weight: 700; }
+      .menu-head p { color: var(--muted); margin: 0; font-size: 15px; }
+      .owner-access { display: flex; justify-content: center; margin-top: 16px; }
+      .cat-nav {
+        position: sticky; top: 0; z-index: 20; background: var(--bg);
+        display: flex; gap: 8px; overflow-x: auto; padding: 12px 2px;
+        scrollbar-width: none; -webkit-overflow-scrolling: touch;
+      }
+      .cat-nav::-webkit-scrollbar { display: none; }
+      .cat-nav a {
+        flex: none; text-decoration: none; color: var(--ink);
+        background: var(--surface); border: 1px solid var(--line);
+        padding: 8px 16px; border-radius: 999px; font-size: 14px; font-weight: 600;
+        display: inline-flex; align-items: center; min-height: 40px;
+      }
+      .menu-section { margin-top: 26px; scroll-margin-top: 76px; }
+      .menu-section h2 { font-size: 23px; margin: 0 0 4px; }
+      .menu-section .sec-sub { color: var(--muted); font-size: 13px; margin: 0 0 14px; }
+      .dish-card {
+        display: flex; gap: 14px; background: var(--surface);
+        border: 1px solid var(--line); border-radius: var(--radius);
+        padding: 12px; margin-bottom: 12px;
+      }
+      .dish-photo { width: 104px; height: 104px; flex: none; border-radius: 12px; object-fit: cover; background: var(--surface-2); }
+      .dish-photo-empty {
+        width: 104px; height: 104px; flex: none; border-radius: 12px;
+        background: var(--surface-2); display: flex; align-items: center; justify-content: center; color: var(--muted);
+      }
+      .dish-photo-empty svg { width: 34px; height: 34px; }
+      .dish-info { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+      .dish-info h3 { margin: 0 0 3px; font-size: 17px; font-family: inherit; font-weight: 700; }
+      .dish-info p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.45; }
+      .dish-foot { margin-top: auto; padding-top: 8px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+      .price { font-weight: 800; font-size: 17px; color: var(--brand); white-space: nowrap; }
+      .stepper { display: inline-flex; align-items: center; gap: 2px; background: var(--surface-2); border-radius: 999px; padding: 3px; }
+      .stepper button {
+        width: 38px; height: 38px; min-height: 38px; border: none; border-radius: 999px;
+        background: var(--surface); font-size: 19px; font-weight: 700; line-height: 1;
+        display: inline-flex; align-items: center; justify-content: center;
+      }
+      .stepper .qty { min-width: 26px; text-align: center; font-weight: 750; }
+      .add-btn {
+        border: none; background: var(--brand); color: #fff; font-weight: 700;
+        border-radius: 999px; padding: 8px 18px; min-height: 40px; font-size: 14px;
+      }
+      .empty-menu {
+        text-align: center; padding: 56px 20px; color: var(--muted);
+        border: 1.5px dashed var(--line); border-radius: var(--radius); margin-top: 28px;
+      }
+      .empty-menu h2 { color: var(--ink); margin: 0 0 6px; font-size: 22px; }
+      .empty-menu p { margin: 0; }
+
+      /* ---------- Cart bar ---------- */
+      .cart-bar {
+        position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
+        padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+        background: var(--surface); border-top: 1px solid var(--line);
+        box-shadow: 0 -8px 24px rgba(0,0,0,.08);
+      }
+      .cart-bar-inner { max-width: 720px; margin: 0 auto; display: flex; align-items: center; gap: 12px; }
+      .cart-bar .cart-info { flex: 1; min-width: 0; }
+      .cart-bar .cart-info strong { display: block; font-size: 16px; }
+      .cart-bar .cart-info span { color: var(--muted); font-size: 13px; }
+
+      /* ---------- Editor ---------- */
+      .editor-bar {
+        margin-top: 22px; background: var(--surface); border: 1px solid var(--line);
+        border-radius: var(--radius); padding: 14px 16px;
+        display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+      }
+      .role-badge {
+        background: var(--brand-soft); color: var(--brand);
+        font-weight: 750; font-size: 13px; padding: 5px 12px; border-radius: 999px;
+      }
+      .editor-bar .spacer { flex: 1; }
+      .tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 18px; padding-bottom: 2px; }
+      .tab-btn {
+        flex: none; border: 1px solid var(--line); background: var(--surface);
+        border-radius: 999px; padding: 9px 18px; font-weight: 650; font-size: 14px; min-height: 44px;
+      }
+      .tab-btn.active { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+      .pane { margin-top: 18px; }
+      .pane h2 { font-size: 22px; margin: 0 0 4px; }
+      .pane .pane-sub { color: var(--muted); font-size: 14px; margin: 0 0 16px; }
+      .row-card {
+        display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+        background: var(--surface); border: 1px solid var(--line);
+        border-radius: 14px; padding: 10px 12px; margin-bottom: 10px;
+        user-select: none; -webkit-user-select: none;
+      }
+      .row-card.dragging { opacity: .85; box-shadow: var(--shadow); position: relative; z-index: 5; }
+      .drag-handle {
+        flex: none; width: 44px; height: 48px; display: flex; align-items: center; justify-content: center;
+        color: var(--muted); touch-action: none; cursor: grab; border-radius: 10px; background: var(--surface-2);
+      }
+      .drag-handle svg { width: 20px; height: 20px; pointer-events: none; }
+      .row-thumb { width: 54px; height: 54px; border-radius: 10px; object-fit: cover; flex: none; background: var(--surface-2); }
+      .row-main { flex: 1 1 120px; min-width: 0; }
+      .row-main strong { display: block; font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .row-main span { color: var(--muted); font-size: 13px; display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .row-actions { display: flex; gap: 6px; flex: 1 1 100%; justify-content: flex-end; margin-top: 2px; }
+      .mini-btn {
+        border: 1px solid var(--line); background: var(--surface); border-radius: 10px;
+        min-width: 40px; height: 40px; padding: 0 10px; font-size: 13px; font-weight: 650;
+        display: inline-flex; align-items: center; justify-content: center;
+      }
+      .add-dish-cta {
+        width: 100%; border: 2px dashed var(--brand); color: var(--brand);
+        background: var(--brand-soft); border-radius: var(--radius);
+        padding: 18px; font-weight: 800; font-size: 16px; min-height: 60px; margin-bottom: 16px;
+      }
+      .inline-form { display: flex; gap: 8px; margin-bottom: 16px; }
+      .inline-form .input { flex: 1; }
+      .hint { color: var(--muted); font-size: 13px; }
+      .divider { border: none; border-top: 1px solid var(--line); margin: 26px 0; }
+      .danger-zone { border: 1px solid var(--danger); border-radius: var(--radius); padding: 16px; }
+      .danger-zone h3 { margin: 0 0 4px; color: var(--danger); font-family: inherit; font-size: 16px; }
+      .danger-zone p { margin: 0 0 12px; color: var(--muted); font-size: 14px; }
+      .auth-row { display: flex; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+      .auth-row:last-child { border-bottom: none; }
+      .auth-row .row-main strong { white-space: normal; }
+
+      /* ---------- Share / QR ---------- */
+      .qr-box {
+        background: #fff; border: 1px solid var(--line); border-radius: var(--radius);
+        padding: 20px; display: flex; align-items: center; justify-content: center;
+        min-height: 260px; margin: 16px 0;
+      }
+      .qr-box img, .qr-box canvas { max-width: 100%; height: auto; }
+      .qr-placeholder { color: #71645a; text-align: center; font-size: 14px; padding: 0 12px; }
+      .share-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+      /* ---------- Wizard (full-screen dish editor) ---------- */
+      .wizard {
+        position: fixed; inset: 0; z-index: 60; background: var(--bg);
+        overflow-y: auto; -webkit-overflow-scrolling: touch;
+      }
+      .wizard-inner { max-width: 640px; margin: 0 auto; padding: 18px 16px 48px; }
+      .wizard-top { display: flex; align-items: center; gap: 10px; margin-bottom: 18px; }
+      .wizard-top h2 { font-size: 24px; margin: 0; flex: 1; }
+      .photo-zone {
+        border: 2px dashed var(--line); border-radius: 20px; background: var(--surface);
+        min-height: 240px; display: flex; flex-direction: column; align-items: center; justify-content: center;
+        gap: 10px; padding: 18px; text-align: center; margin-bottom: 14px; overflow: hidden;
+      }
+      .photo-zone img { width: 100%; max-height: 320px; object-fit: cover; border-radius: 12px; }
+      .photo-zone .pz-icon { color: var(--muted); }
+      .photo-zone .pz-icon svg { width: 52px; height: 52px; }
+      .photo-zone p { margin: 0; color: var(--muted); font-size: 14px; }
+      .photo-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 20px; }
+      .photo-btns .btn { min-height: 56px; flex-direction: column; gap: 2px; font-size: 14px; padding: 8px; }
+      .photo-btns .btn svg { width: 22px; height: 22px; }
+      .photo-btns .btn small { font-weight: 500; color: inherit; opacity: .75; font-size: 12px; }
+      .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+      .chip {
+        border: 1.5px solid var(--line); background: var(--surface); border-radius: 999px;
+        padding: 9px 16px; font-weight: 650; font-size: 14px; min-height: 44px;
+      }
+      .chip.selected { background: var(--brand); border-color: var(--brand); color: #fff; }
+      .chip.new-chip { border-style: dashed; color: var(--brand); }
+      .chip.new-chip.selected { color: #fff; }
+      .wiz-done { text-align: center; padding: 48px 10px; }
+      .wiz-done .check {
+        width: 76px; height: 76px; border-radius: 999px; background: var(--wa); color: #fff;
+        display: inline-flex; align-items: center; justify-content: center; margin-bottom: 18px;
+      }
+      .wiz-done .check svg { width: 38px; height: 38px; }
+      .wiz-done h2 { font-size: 26px; margin: 0 0 8px; }
+      .wiz-done p { color: var(--muted); margin: 0 0 26px; }
+      .wiz-done .btn { margin-bottom: 10px; }
+
+      /* ---------- Modal & toast ---------- */
+      .modal-back {
+        position: fixed; inset: 0; z-index: 80; background: rgba(15, 8, 4, .55);
+        display: flex; align-items: flex-end; justify-content: center; padding: 0;
+      }
+      @media (min-width: 640px) { .modal-back { align-items: center; padding: 20px; } }
+      .modal {
+        background: var(--surface); width: 100%; max-width: 440px;
+        border-radius: 20px 20px 0 0; padding: 24px 20px calc(24px + env(safe-area-inset-bottom));
+        max-height: 92dvh; overflow-y: auto;
+      }
+      @media (min-width: 640px) { .modal { border-radius: 20px; } }
+      .modal h2 { font-size: 21px; margin: 0 0 6px; }
+      .modal p { color: var(--muted); font-size: 14px; margin: 0 0 16px; }
+      .modal .modal-btns { display: flex; flex-direction: column; gap: 8px; margin-top: 6px; }
+      .toast {
+        position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom)); transform: translateX(-50%);
+        z-index: 100; background: var(--ink); color: var(--bg);
+        padding: 12px 20px; border-radius: 999px; font-size: 14px; font-weight: 600;
+        box-shadow: var(--shadow); max-width: calc(100vw - 32px); text-align: center;
+      }
+      .footer-note { text-align: center; color: var(--muted); font-size: 13px; margin-top: 40px; }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        .btn { transition: none; }
+      }
+    </style>
+  </head>
+  <body>
+
+    <!-- ============ SETUP (primeira abertura) ============ -->
+    <section id="viewSetup" class="setup-shell hidden">
+      <div class="setup-card">
+        <div class="setup-steps"><i></i><i class="off"></i><i class="off"></i></div>
+        <h1>Configure o seu cardápio</h1>
+        <p class="lead">Este é o seu template, ainda vazio. Preencha os dados do restaurante, crie o seu código de proprietário e depois adicione os pratos um por vez.</p>
+        <div id="setupError" class="error-box hidden"></div>
+        <label class="field">
+          <span>Nome do restaurante</span>
+          <input id="inpRestName" class="input" type="text" placeholder="Ex.: Restaurante Sabor da Casa" autocomplete="off" />
+        </label>
+        <label class="field">
+          <span>WhatsApp do restaurante</span>
+          <input id="inpRestWhats" class="input" type="tel" inputmode="tel" placeholder="Ex.: (62) 99999-9999" autocomplete="off" />
+          <small>É neste número que os clientes vão fazer os pedidos.</small>
+        </label>
+        <label class="field">
+          <span>Crie o código do proprietário</span>
+          <input id="inpOwnerCode" class="input" type="password" inputmode="numeric" placeholder="Mínimo de 4 caracteres" autocomplete="new-password" />
+          <small>Guarde bem este código: só com ele (ou com um código autorizado por você) é possível editar o cardápio.</small>
+        </label>
+        <label class="field">
+          <span>Repita o código do proprietário</span>
+          <input id="inpOwnerCode2" class="input" type="password" inputmode="numeric" placeholder="Repita o código" autocomplete="new-password" />
+        </label>
+        <button id="btnSetupSave" class="btn btn-primary btn-block" type="button">Salvar e começar a montar</button>
+      </div>
+    </section>
+
+    <!-- ============ CARDÁPIO (visitante + editor) ============ -->
+    <main id="viewMenu" class="wrap hidden">
+      <header class="menu-head">
+        <h1 id="restTitle">Restaurante</h1>
+        <p id="restSub">Cardápio digital</p>
+        <div class="owner-access">
+          <button id="btnUnlockOpen" class="btn btn-outline btn-sm" type="button">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+            Área do proprietário
+          </button>
+        </div>
+      </header>
+
+      <!-- Barra do editor (visível só desbloqueado) -->
+      <div id="editorBar" class="editor-bar hidden">
+        <span class="role-badge" id="roleBadge">Proprietário</span>
+        <span class="hint">Modo de edição ativo</span>
+        <span class="spacer"></span>
+        <button id="btnLock" class="btn btn-outline btn-sm" type="button">Bloquear edição</button>
+      </div>
+
+      <!-- Painel do editor -->
+      <div id="editorPanel" class="hidden">
+        <nav class="tabs" id="tabsBar">
+          <button class="tab-btn active" type="button" data-tab="dishes">Pratos</button>
+          <button class="tab-btn" type="button" data-tab="cats">Categorias</button>
+          <button class="tab-btn" type="button" data-tab="share">Link e QR Code</button>
+          <button class="tab-btn" type="button" data-tab="config" id="tabBtnConfig">Configurações</button>
+        </nav>
+
+        <!-- Aba Pratos -->
+        <section class="pane" id="pane-dishes">
+          <h2>Pratos</h2>
+          <p class="pane-sub">Arraste pelo ícone à esquerda para mudar a ordem. Toque em Editar para alterar um prato.</p>
+          <button id="btnAddDish" class="add-dish-cta" type="button">+ Adicionar prato</button>
+          <div id="dishList"></div>
+          <p id="dishListEmpty" class="hint hidden">Nenhum prato cadastrado ainda. Toque em “Adicionar prato” para começar.</p>
+        </section>
+
+        <!-- Aba Categorias -->
+        <section class="pane hidden" id="pane-cats">
+          <h2>Categorias</h2>
+          <p class="pane-sub">As categorias organizam o cardápio em seções (ex.: Pratos principais, Bebidas, Sobremesas). Arraste para reordenar as seções.</p>
+          <div class="inline-form">
+            <input id="newCatInput" class="input" type="text" placeholder="Nome da nova categoria" autocomplete="off" />
+            <button id="btnNewCat" class="btn btn-primary" type="button">Criar</button>
+          </div>
+          <div id="catError" class="error-box hidden"></div>
+          <div id="catList"></div>
+          <p id="catListEmpty" class="hint hidden">Nenhuma categoria criada ainda.</p>
+        </section>
+
+        <!-- Aba Compartilhar -->
+        <section class="pane hidden" id="pane-share">
+          <h2>Link e QR Code</h2>
+          <p class="pane-sub">Cole abaixo o endereço onde este cardápio foi publicado. O QR Code é gerado a partir desse link: imprima e coloque nas mesas para os clientes acessarem apontando a câmera.</p>
+          <label class="field">
+            <span>Link do seu cardápio</span>
+            <input id="shareLinkInput" class="input" type="url" inputmode="url" placeholder="https://seurestaurante.com.br" autocomplete="off" />
+          </label>
+          <div class="share-actions">
+            <button id="btnSaveLink" class="btn btn-primary btn-sm" type="button">Salvar link e gerar QR Code</button>
+          </div>
+          <div class="qr-box" id="qrBox">
+            <p class="qr-placeholder">Salve o link do cardápio para gerar o QR Code aqui.</p>
+          </div>
+          <div class="share-actions">
+            <button id="btnCopyLink" class="btn btn-outline" type="button">Copiar link</button>
+            <button id="btnDownloadQR" class="btn btn-outline" type="button">Baixar QR Code (imagem)</button>
+          </div>
+        </section>
+
+        <!-- Aba Configurações -->
+        <section class="pane hidden" id="pane-config">
+          <h2>Configurações</h2>
+          <p class="pane-sub">Dados do restaurante, código do proprietário e pessoas autorizadas a editar.</p>
+          <label class="field">
+            <span>Nome do restaurante</span>
+            <input id="cfgName" class="input" type="text" autocomplete="off" />
+          </label>
+          <label class="field">
+            <span>WhatsApp do restaurante</span>
+            <input id="cfgWhats" class="input" type="tel" inputmode="tel" autocomplete="off" />
+          </label>
+          <button id="btnCfgSave" class="btn btn-primary" type="button">Salvar dados</button>
+
+          <hr class="divider" />
+          <h2 style="font-size:19px;">Pessoas autorizadas</h2>
+          <p class="pane-sub">Quem tiver um código autorizado pode adicionar e editar pratos e categorias, mas não altera estas configurações.</p>
+          <div class="inline-form">
+            <input id="authName" class="input" type="text" placeholder="Nome da pessoa" autocomplete="off" />
+          </div>
+          <div class="inline-form">
+            <input id="authCode" class="input" type="text" inputmode="numeric" placeholder="Código dela (mín. 4)" autocomplete="off" />
+            <button id="btnAuthAdd" class="btn btn-primary" type="button">Autorizar</button>
+          </div>
+          <div id="authError" class="error-box hidden"></div>
+          <div id="authList"></div>
+
+          <hr class="divider" />
+          <h2 style="font-size:19px;">Trocar o código do proprietário</h2>
+          <p class="pane-sub">Se trocar, o código antigo para de funcionar na hora.</p>
+          <div class="inline-form">
+            <input id="cfgNewCode" class="input" type="password" inputmode="numeric" placeholder="Novo código (mín. 4)" autocomplete="new-password" />
+            <button id="btnCodeSave" class="btn btn-outline" type="button">Trocar código</button>
+          </div>
+
+          <hr class="divider" />
+          <h2 style="font-size:19px;">Cópia dos dados</h2>
+          <p class="pane-sub">Baixe uma cópia de segurança de todo o cardápio (pratos, fotos e categorias) ou restaure uma cópia salva.</p>
+          <div class="share-actions">
+            <button id="btnExport" class="btn btn-outline" type="button">Baixar cópia (JSON)</button>
+            <button id="btnImportOpen" class="btn btn-outline" type="button">Restaurar cópia</button>
+            <input id="importFile" type="file" accept="application/json,.json" class="hidden" />
+          </div>
+
+          <hr class="divider" />
+          <div class="danger-zone">
+            <h3>Apagar tudo e recomeçar</h3>
+            <p>Apaga restaurante, pratos, categorias e códigos deste aparelho e volta o template ao estado vazio, como veio.</p>
+            <button id="btnWipe" class="btn btn-danger" type="button">Apagar tudo</button>
+          </div>
+        </section>
+      </div>
+
+      <!-- Visão do visitante -->
+      <nav class="cat-nav hidden" id="catNav"></nav>
+      <div id="menuSections"></div>
+      <div id="emptyMenu" class="empty-menu hidden">
+        <h2>Cardápio em montagem</h2>
+        <p>Os pratos ainda estão sendo cadastrados. Volte em instantes.</p>
+      </div>
+      <p class="footer-note" id="footerNote"></p>
+    </main>
+
+    <!-- Barra do carrinho -->
+    <div id="cartBar" class="cart-bar hidden">
+      <div class="cart-bar-inner">
+        <div class="cart-info">
+          <strong id="cartTotal">R$ 0,00</strong>
+          <span id="cartCount">0 itens</span>
+        </div>
+        <button id="btnCheckout" class="btn btn-wa" type="button">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.6-6.1c-.3-.1-1.5-.8-1.7-.9-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4 0-.5.2-.7l.5-.6c.1-.2.1-.4 0-.5l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s1 2.5 1.1 2.7c.1.2 2 3.1 4.9 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.6-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.5-.3z"/></svg>
+          Pedir no WhatsApp
+        </button>
+      </div>
+    </div>
+
+    <!-- ============ ASSISTENTE DE PRATO (tela cheia) ============ -->
+    <section id="wizard" class="wizard hidden" aria-label="Adicionar prato">
+      <div class="wizard-inner">
+        <div id="wizForm">
+          <div class="wizard-top">
+            <button id="btnWizCancel" class="icon-btn" type="button" aria-label="Voltar">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
+            </button>
+            <h2 id="wizTitle">Novo prato</h2>
+          </div>
+
+          <div class="photo-zone" id="photoZone">
+            <span class="pz-icon" id="pzIcon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.6"/><path d="M21 16l-5-5-9 9"/></svg>
+            </span>
+            <img id="wizPhotoImg" class="hidden" alt="Foto do prato" />
+            <p id="pzText">Nenhuma foto ainda. Escolha uma foto do prato:</p>
+          </div>
+          <div class="photo-btns">
+            <button id="btnPhotoCamera" class="btn btn-outline" type="button">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h2l2-3h8l2 3h2a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="14" r="3.5"/></svg>
+              Tirar foto
+              <small>usar a câmera agora</small>
+            </button>
+            <button id="btnPhotoGallery" class="btn btn-outline" type="button">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.6"/><path d="M21 16l-5-5-9 9"/></svg>
+              Galeria / importar
+              <small>foto já salva no aparelho</small>
+            </button>
+          </div>
+          <input id="fileCamera" type="file" accept="image/*" capture="environment" class="hidden" />
+          <input id="fileGallery" type="file" accept="image/*" class="hidden" />
+          <button id="btnPhotoRemove" class="btn btn-ghost btn-sm hidden" type="button" style="margin:-8px 0 14px;">Remover foto</button>
+
+          <div id="wizError" class="error-box hidden"></div>
+          <label class="field">
+            <span>Nome do prato *</span>
+            <input id="wizName" class="input" type="text" placeholder="Ex.: Feijoada completa" autocomplete="off" />
+          </label>
+          <label class="field">
+            <span>Descrição</span>
+            <textarea id="wizDesc" class="input" placeholder="Ex.: Feijão preto, costelinha, couve, laranja e farofa. Serve 2 pessoas."></textarea>
+          </label>
+          <label class="field">
+            <span>Preço (R$) *</span>
+            <input id="wizPrice" class="input" type="text" inputmode="decimal" placeholder="Ex.: 39,90" autocomplete="off" />
+          </label>
+          <label class="field">
+            <span>Categoria</span>
+            <div class="chips" id="wizCatChips"></div>
+            <div id="wizNewCatWrap" class="hidden">
+              <input id="wizNewCat" class="input" type="text" placeholder="Nome da nova categoria" autocomplete="off" />
+              <small style="color:var(--muted);font-size:13px;">Se já existir uma categoria com esse nome, ela será selecionada — nada é criado em duplicidade.</small>
+            </div>
+          </label>
+
+          <button id="btnWizSave" class="btn btn-primary btn-block" type="button" style="min-height:56px;font-size:16px;">Salvar prato</button>
+          <button id="btnWizDelete" class="btn btn-danger btn-block hidden" type="button" style="margin-top:10px;">Excluir este prato</button>
+        </div>
+
+        <div id="wizDone" class="wiz-done hidden">
+          <span class="check">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>
+          </span>
+          <h2>Prato salvo!</h2>
+          <p id="wizDoneText">O prato já aparece no cardápio.</p>
+          <button id="btnNextDish" class="btn btn-primary btn-block" type="button" style="min-height:56px;font-size:16px;">+ Próximo prato</button>
+          <button id="btnDoneList" class="btn btn-outline btn-block" type="button">Concluir e ver a lista</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ MODAIS ============ -->
+    <div id="unlockModal" class="modal-back hidden">
+      <div class="modal">
+        <h2>Área do proprietário</h2>
+        <p>Digite o código do proprietário ou o código de uma pessoa autorizada para editar o cardápio. Quem não tem código só visualiza e faz pedidos.</p>
+        <div id="unlockError" class="error-box hidden"></div>
+        <label class="field">
+          <span>Seu código</span>
+          <input id="unlockCode" class="input" type="password" inputmode="numeric" placeholder="Digite o código" autocomplete="off" />
+        </label>
+        <div class="modal-btns">
+          <button id="btnUnlock" class="btn btn-primary btn-block" type="button">Entrar para editar</button>
+          <button id="btnUnlockCancel" class="btn btn-ghost btn-block" type="button">Cancelar</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="genericModal" class="modal-back hidden">
+      <div class="modal">
+        <h2 id="gmTitle">Confirmar</h2>
+        <p id="gmText"></p>
+        <div id="gmInputWrap" class="hidden">
+          <label class="field">
+            <span id="gmInputLabel">Nome</span>
+            <input id="gmInput" class="input" type="text" autocomplete="off" />
+          </label>
+          <div id="gmError" class="error-box hidden"></div>
+        </div>
+        <div class="modal-btns">
+          <button id="gmOk" class="btn btn-primary btn-block" type="button">Confirmar</button>
+          <button id="gmCancel" class="btn btn-ghost btn-block" type="button">Cancelar</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="toast" class="toast hidden"></div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+    <script>
+      "use strict";
+      var STORE_KEY = "cardapioVirgemV1";
+
+      function $(id) { return document.getElementById(id); }
+      function esc(s) {
+        return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+          return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+        });
+      }
+      function uid() { return "id" + Date.now().toString(36) + Math.random().toString(36).slice(2, 8); }
+      function normName(s) {
+        return String(s || "").trim().replace(/\s+/g, " ").toLowerCase()
+          .normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+      }
+      function fmtBRL(v) {
+        try { return Number(v).toLocaleString("pt-BR", { style: "currency", currency: "BRL" }); }
+        catch (e) { return "R$ " + Number(v).toFixed(2).replace(".", ","); }
+      }
+      function parsePrice(str) {
+        if (!str) return NaN;
+        var s = String(str).replace(/[^\d.,]/g, "");
+        if (!s) return NaN;
+        if (s.indexOf(",") >= 0) { s = s.replace(/\./g, "").replace(",", "."); }
+        return parseFloat(s);
+      }
+      function onlyDigits(s) { return String(s || "").replace(/\D/g, ""); }
+      function waNumber(raw) {
+        var d = onlyDigits(raw);
+        if (d.length === 10 || d.length === 11) return "55" + d;
+        return d;
+      }
+      function catById(id) {
+        for (var i = 0; i < state.categories.length; i++) if (state.categories[i].id === id) return state.categories[i];
+        return null;
+      }
+      function findCatByName(name) {
+        var n = normName(name);
+        for (var i = 0; i < state.categories.length; i++) if (normName(state.categories[i].name) === n) return state.categories[i];
+        return null;
+      }
+      function dishById(id) {
+        for (var i = 0; i < state.dishes.length; i++) if (state.dishes[i].id === id) return state.dishes[i];
+        return null;
+      }
+
+      function freshState() {
+        return { restaurant: { name: "", whatsapp: "" }, ownerCode: "", authorized: [], categories: [], dishes: [], shareLink: "" };
+      }
+      function loadState() {
+        try {
+          var raw = localStorage.getItem(STORE_KEY);
+          if (!raw) return null;
+          var s = JSON.parse(raw);
+          if (!s || !s.restaurant || !Array.isArray(s.dishes) || !Array.isArray(s.categories)) return null;
+          if (!Array.isArray(s.authorized)) s.authorized = [];
+          if (typeof s.shareLink !== "string") s.shareLink = "";
+          return s;
+        } catch (e) { return null; }
+      }
+      function saveState() {
+        try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); return true; }
+        catch (e) {
+          toast("Aviso: não coube tudo na memória do aparelho. Fotos muito grandes podem não ter sido salvas.");
+          return false;
+        }
+      }
+
+      var state = loadState() || freshState();
+      var session = { unlocked: false, role: null, who: "" };
+      var cart = {};
+      var activeTab = "dishes";
+
+      var toastTimer = null;
+      function toast(msg) {
+        var t = $("toast");
+        t.textContent = msg;
+        t.classList.remove("hidden");
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { t.classList.add("hidden"); }, 3200);
+      }
+
+      /* ---------- Modal genérico ---------- */
+      var gmResolve = null, gmValidate = null;
+      function openModal(opts) {
+        $("gmTitle").textContent = opts.title || "Confirmar";
+        $("gmText").textContent = opts.text || "";
+        $("gmOk").textContent = opts.okLabel || "Confirmar";
+        $("gmError").classList.add("hidden");
+        if (opts.input) {
+          $("gmInputWrap").classList.remove("hidden");
+          $("gmInputLabel").textContent = opts.inputLabel || "Nome";
+          $("gmInput").value = opts.inputValue || "";
+          gmValidate = opts.validate || null;
+        } else {
+          $("gmInputWrap").classList.add("hidden");
+          gmValidate = null;
+        }
+        $("genericModal").classList.remove("hidden");
+        if (opts.input) setTimeout(function () { $("gmInput").focus(); }, 60);
+        return new Promise(function (res) { gmResolve = res; });
+      }
+      function closeModal(result) {
+        $("genericModal").classList.add("hidden");
+        if (gmResolve) { var r = gmResolve; gmResolve = null; r(result); }
+      }
+      $("gmOk").addEventListener("click", function () {
+        if (!$("gmInputWrap").classList.contains("hidden")) {
+          var v = $("gmInput").value;
+          if (gmValidate) {
+            var err = gmValidate(v);
+            if (err) { var e = $("gmError"); e.textContent = err; e.classList.remove("hidden"); return; }
+          }
+          closeModal(v);
+        } else closeModal(true);
+      });
+      $("gmCancel").addEventListener("click", function () { closeModal(null); });
+
+      /* ---------- Render principal ---------- */
+      function renderApp() {
+        var configured = state.restaurant.name.trim() !== "" && state.ownerCode !== "";
+        $("viewSetup").classList.toggle("hidden", configured);
+        $("viewMenu").classList.toggle("hidden", !configured);
+        if (!configured) return;
+        $("restTitle").textContent = state.restaurant.name;
+        $("restSub").textContent = state.restaurant.whatsapp ? "Cardápio digital · pedidos pelo WhatsApp" : "Cardápio digital";
+        $("footerNote").textContent = state.restaurant.name;
+        $("btnUnlockOpen").classList.toggle("hidden", session.unlocked);
+        $("editorBar").classList.toggle("hidden", !session.unlocked);
+        $("editorPanel").classList.toggle("hidden", !session.unlocked);
+        if (session.unlocked) {
+          $("roleBadge").textContent = session.role === "owner" ? "Proprietário" : "Autorizado: " + session.who;
+          $("tabBtnConfig").classList.toggle("hidden", session.role !== "owner");
+          if (session.role !== "owner" && activeTab === "config") activeTab = "dishes";
+          renderTabs();
+          renderDishList();
+          renderCatList();
+          renderAuthList();
+          renderConfig();
+          renderShare();
+        }
+        renderMenu();
+      }
+
+      function renderTabs() {
+        var btns = $("tabsBar").querySelectorAll(".tab-btn");
+        btns.forEach(function (b) {
+          var t = b.getAttribute("data-tab");
+          b.classList.toggle("active", t === activeTab);
+          $("pane-" + t).classList.toggle("hidden", t !== activeTab);
+        });
+      }
+      $("tabsBar").addEventListener("click", function (e) {
+        var b = e.target.closest(".tab-btn");
+        if (!b) return;
+        activeTab = b.getAttribute("data-tab");
+        renderTabs();
+        if (activeTab === "share") renderQR();
+      });
+
+      /* ---------- Cardápio do visitante ---------- */
+      function dishCardHTML(d) {
+        var qty = cart[d.id] || 0;
+        var photo = d.photo
+          ? '<img class="dish-photo" src="' + d.photo + '" alt="Foto de ' + esc(d.name) + '" />'
+          : '<span class="dish-photo-empty" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.6"/><path d="M21 16l-5-5-9 9"/></svg></span>';
+        var action;
+        if (qty > 0) {
+          action = '<span class="stepper"><button type="button" data-cart-dec="' + d.id + '" aria-label="Diminuir quantidade">−</button><span class="qty">' + qty + '</span><button type="button" data-cart-inc="' + d.id + '" aria-label="Aumentar quantidade">+</button></span>';
+        } else {
+          action = '<button type="button" class="add-btn" data-cart-inc="' + d.id + '">Adicionar</button>';
+        }
+        return '<article class="dish-card">' + photo +
+          '<div class="dish-info"><h3>' + esc(d.name) + '</h3>' +
+          (d.desc ? '<p>' + esc(d.desc) + '</p>' : '') +
+          '<div class="dish-foot"><span class="price">' + fmtBRL(d.price) + '</span>' + action + '</div></div></article>';
+      }
+
+      function renderMenu() {
+        var nav = $("catNav"), box = $("menuSections");
+        box.innerHTML = ""; nav.innerHTML = "";
+        if (!state.dishes.length) {
+          nav.classList.add("hidden");
+          $("emptyMenu").classList.remove("hidden");
+          $("cartBar").classList.add("hidden");
+          return;
+        }
+        $("emptyMenu").classList.add("hidden");
+        var sections = [];
+        state.categories.forEach(function (c) {
+          var items = state.dishes.filter(function (d) { return d.catId === c.id; });
+          if (items.length) sections.push({ id: "sec-" + c.id, title: c.name, items: items });
+        });
+        var loose = state.dishes.filter(function (d) { return !d.catId || !catById(d.catId); });
+        if (loose.length) sections.push({ id: "sec-outros", title: state.categories.length ? "Outros" : "", items: loose });
+        var showNav = sections.length > 1 || (sections.length === 1 && sections[0].title);
+        nav.classList.toggle("hidden", !showNav);
+        sections.forEach(function (s) {
+          if (s.title) {
+            var a = document.createElement("a");
+            a.href = "#" + s.id; a.textContent = s.title;
+            nav.appendChild(a);
+          }
+          var sec = document.createElement("section");
+          sec.className = "menu-section"; sec.id = s.id;
+          var html = s.title ? '<h2>' + esc(s.title) + '</h2><p class="sec-sub">' + s.items.length + (s.items.length === 1 ? " item" : " itens") + '</p>' : "";
+          s.items.forEach(function (d) { html += dishCardHTML(d); });
+          sec.innerHTML = html;
+          box.appendChild(sec);
+        });
+        renderCartBar();
+      }
+
+      function cartTotals() {
+        var count = 0, total = 0;
+        Object.keys(cart).forEach(function (id) {
+          var d = dishById(id);
+          if (d && cart[id] > 0) { count += cart[id]; total += cart[id] * d.price; }
+        });
+        return { count: count, total: total };
+      }
+      function renderCartBar() {
+        var t = cartTotals();
+        var show = t.count > 0 && !!state.restaurant.whatsapp;
+        $("cartBar").classList.toggle("hidden", !show);
+        if (show) {
+          $("cartTotal").textContent = fmtBRL(t.total);
+          $("cartCount").textContent = t.count + (t.count === 1 ? " item no pedido" : " itens no pedido");
+        }
+      }
+      $("menuSections").addEventListener("click", function (e) {
+        var inc = e.target.closest("[data-cart-inc]");
+        var dec = e.target.closest("[data-cart-dec]");
+        if (inc) { var i1 = inc.getAttribute("data-cart-inc"); cart[i1] = (cart[i1] || 0) + 1; renderMenu(); }
+        if (dec) { var i2 = dec.getAttribute("data-cart-dec"); cart[i2] = Math.max(0, (cart[i2] || 0) - 1); if (!cart[i2]) delete cart[i2]; renderMenu(); }
+      });
+      $("btnCheckout").addEventListener("click", function () {
+        var t = cartTotals();
+        if (!t.count) return;
+        var lines = ["Olá, " + state.restaurant.name + "! Quero fazer um pedido:", ""];
+        Object.keys(cart).forEach(function (id) {
+          var d = dishById(id);
+          if (d && cart[id] > 0) lines.push("• " + cart[id] + "x " + d.name + " — " + fmtBRL(d.price * cart[id]));
+        });
+        lines.push("", "Total: " + fmtBRL(t.total));
+        var url = "https://wa.me/" + waNumber(state.restaurant.whatsapp) + "?text=" + encodeURIComponent(lines.join("\n"));
+        window.open(url, "_blank");
+      });
+
+      /* ---------- Lista de pratos do editor (arrastar) ---------- */
+      var gripSVG = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="9" cy="6" r="1.8"/><circle cx="15" cy="6" r="1.8"/><circle cx="9" cy="12" r="1.8"/><circle cx="15" cy="12" r="1.8"/><circle cx="9" cy="18" r="1.8"/><circle cx="15" cy="18" r="1.8"/></svg>';
+      function renderDishList() {
+        var box = $("dishList");
+        box.innerHTML = "";
+        $("dishListEmpty").classList.toggle("hidden", state.dishes.length > 0);
+        state.dishes.forEach(function (d, idx) {
+          var cat = d.catId ? catById(d.catId) : null;
+          var row = document.createElement("div");
+          row.className = "row-card";
+          row.setAttribute("data-drag-id", d.id);
+          row.innerHTML =
+            '<span class="drag-handle" data-drag-handle title="Arraste para reordenar">' + gripSVG + '</span>' +
+            (d.photo ? '<img class="row-thumb" src="' + d.photo + '" alt="" />' : '<span class="row-thumb"></span>') +
+            '<div class="row-main"><strong>' + esc(d.name) + '</strong><span>' + esc(cat ? cat.name : "Sem categoria") + ' · ' + fmtBRL(d.price) + '</span></div>' +
+            '<div class="row-actions">' +
+              '<button type="button" class="mini-btn" data-move="up" data-id="' + d.id + '" aria-label="Mover para cima" ' + (idx === 0 ? "disabled" : "") + '>↑</button>' +
+              '<button type="button" class="mini-btn" data-move="down" data-id="' + d.id + '" aria-label="Mover para baixo" ' + (idx === state.dishes.length - 1 ? "disabled" : "") + '>↓</button>' +
+              '<button type="button" class="mini-btn" data-edit-dish="' + d.id + '">Editar</button>' +
+            '</div>';
+          box.appendChild(row);
+        });
+      }
+      function reorderByIds(arr, ids) {
+        var map = {};
+        arr.forEach(function (x) { map[x.id] = x; });
+        var out = ids.map(function (id) { return map[id]; }).filter(Boolean);
+        arr.forEach(function (x) { if (ids.indexOf(x.id) < 0) out.push(x); });
+        return out;
+      }
+      function moveItem(arr, id, dir) {
+        var i = -1;
+        arr.forEach(function (x, j) { if (x.id === id) i = j; });
+        var j = i + dir;
+        if (i < 0 || j < 0 || j >= arr.length) return;
+        var tmp = arr[i]; arr[i] = arr[j]; arr[j] = tmp;
+      }
+      function enableDrag(container, onDone) {
+        container.addEventListener("pointerdown", function (e) {
+          var handle = e.target.closest("[data-drag-handle]");
+          if (!handle) return;
+          var row = handle.closest("[data-drag-id]");
+          if (!row) return;
+          e.preventDefault();
+          var startY = e.clientY;
+          var rowH = row.offsetHeight + 10;
+          var rows = Array.prototype.slice.call(container.querySelectorAll("[data-drag-id]"));
+          var startIndex = rows.indexOf(row);
+          row.classList.add("dragging");
+          function onMove(ev) { row.style.transform = "translateY(" + (ev.clientY - startY) + "px)"; }
+          function onUp(ev) {
+            document.removeEventListener("pointermove", onMove);
+            document.removeEventListener("pointerup", onUp);
+            document.removeEventListener("pointercancel", onUp);
+            var shift = Math.round((ev.clientY - startY) / rowH);
+            row.classList.remove("dragging");
+            row.style.transform = "";
+            var newIndex = Math.max(0, Math.min(rows.length - 1, startIndex + shift));
+            if (newIndex !== startIndex) {
+              var ids = rows.map(function (r) { return r.getAttribute("data-drag-id"); });
+              var moved = ids.splice(startIndex, 1)[0];
+              ids.splice(newIndex, 0, moved);
+              onDone(ids);
+            }
+          }
+          document.addEventListener("pointermove", onMove);
+          document.addEventListener("pointerup", onUp);
+          document.addEventListener("pointercancel", onUp);
+        });
+      }
+      enableDrag($("dishList"), function (ids) {
+        state.dishes = reorderByIds(state.dishes, ids);
+        saveState(); renderDishList(); renderMenu();
+        toast("Ordem dos pratos atualizada.");
+      });
+      $("dishList").addEventListener("click", function (e) {
+        var mv = e.target.closest("[data-move]");
+        var ed = e.target.closest("[data-edit-dish]");
+        if (mv) {
+          moveItem(state.dishes, mv.getAttribute("data-id"), mv.getAttribute("data-move") === "up" ? -1 : 1);
+          saveState(); renderDishList(); renderMenu();
+        }
+        if (ed) openWizard(dishById(ed.getAttribute("data-edit-dish")));
+      });
+
+      /* ---------- Categorias ---------- */
+      function renderCatList() {
+        var box = $("catList");
+        box.innerHTML = "";
+        $("catListEmpty").classList.toggle("hidden", state.categories.length > 0);
+        state.categories.forEach(function (c, idx) {
+          var n = state.dishes.filter(function (d) { return d.catId === c.id; }).length;
+          var row = document.createElement("div");
+          row.className = "row-card";
+          row.setAttribute("data-drag-id", c.id);
+          row.innerHTML =
+            '<span class="drag-handle" data-drag-handle title="Arraste para reordenar">' + gripSVG + '</span>' +
+            '<div class="row-main"><strong>' + esc(c.name) + '</strong><span>' + n + (n === 1 ? " prato" : " pratos") + '</span></div>' +
+            '<div class="row-actions">' +
+              '<button type="button" class="mini-btn" data-cat-move="up" data-id="' + c.id + '" aria-label="Mover para cima" ' + (idx === 0 ? "disabled" : "") + '>↑</button>' +
+              '<button type="button" class="mini-btn" data-cat-move="down" data-id="' + c.id + '" aria-label="Mover para baixo" ' + (idx === state.categories.length - 1 ? "disabled" : "") + '>↓</button>' +
+              '<button type="button" class="mini-btn" data-cat-rename="' + c.id + '">Renomear</button>' +
+              '<button type="button" class="mini-btn" data-cat-del="' + c.id + '">Excluir</button>' +
+            '</div>';
+          box.appendChild(row);
+        });
+      }
+      enableDrag($("catList"), function (ids) {
+        state.categories = reorderByIds(state.categories, ids);
+        saveState(); renderCatList(); renderMenu();
+        toast("Ordem das categorias atualizada.");
+      });
+      function showCatError(msg) {
+        var e = $("catError");
+        if (!msg) { e.classList.add("hidden"); return; }
+        e.textContent = msg; e.classList.remove("hidden");
+      }
+      function createCategory(name) {
+        name = String(name || "").trim().replace(/\s+/g, " ");
+        if (!name) return { error: "Digite o nome da categoria." };
+        var existing = findCatByName(name);
+        if (existing) return { error: "A categoria “" + existing.name + "” já existe. Escolha ela na lista ao adicionar o prato, em vez de criar outra igual." };
+        var c = { id: uid(), name: name };
+        state.categories.push(c);
+        saveState();
+        return { cat: c };
+      }
+      $("btnNewCat").addEventListener("click", function () {
+        var r = createCategory($("newCatInput").value);
+        if (r.error) { showCatError(r.error); return; }
+        showCatError(null);
+        $("newCatInput").value = "";
+        renderCatList(); renderMenu();
+        toast("Categoria “" + r.cat.name + "” criada.");
+      });
+      $("catList").addEventListener("click", function (e) {
+        var mv = e.target.closest("[data-cat-move]");
+        var rn = e.target.closest("[data-cat-rename]");
+        var del = e.target.closest("[data-cat-del]");
+        if (mv) {
+          moveItem(state.categories, mv.getAttribute("data-id"), mv.getAttribute("data-cat-move") === "up" ? -1 : 1);
+          saveState(); renderCatList(); renderMenu();
+        }
+        if (rn) {
+          var cat = catById(rn.getAttribute("data-cat-rename"));
+          if (!cat) return;
+          openModal({
+            title: "Renomear categoria", text: "O novo nome vale para a seção inteira e para todos os pratos dela.",
+            okLabel: "Renomear", input: true, inputLabel: "Nome da categoria", inputValue: cat.name,
+            validate: function (v) {
+              v = v.trim();
+              if (!v) return "O nome não pode ficar vazio.";
+              var other = findCatByName(v);
+              if (other && other.id !== cat.id) return "Já existe a categoria “" + other.name + "”. Use esse nome ou escolha outro.";
+              return null;
+            }
+          }).then(function (v) {
+            if (v == null) return;
+            cat.name = v.trim().replace(/\s+/g, " ");
+            saveState(); renderCatList(); renderDishList(); renderMenu();
+            toast("Categoria renomeada.");
+          });
+        }
+        if (del) {
+          var cat2 = catById(del.getAttribute("data-cat-del"));
+          if (!cat2) return;
+          var n = state.dishes.filter(function (d) { return d.catId === cat2.id; }).length;
+          openModal({
+            title: "Excluir categoria",
+            text: "Excluir “" + cat2.name + "”? Os pratos não são apagados" + (n ? " — os " + n + " prato(s) dela ficam como “Sem categoria”." : "."),
+            okLabel: "Excluir categoria"
+          }).then(function (ok) {
+            if (!ok) return;
+            state.dishes.forEach(function (d) { if (d.catId === cat2.id) d.catId = null; });
+            state.categories = state.categories.filter(function (c) { return c.id !== cat2.id; });
+            saveState(); renderCatList(); renderDishList(); renderMenu();
+            toast("Categoria excluída. Os pratos foram mantidos.");
+          });
+        }
+      });
+
+      /* ---------- Configuração inicial ---------- */
+      function showSetupError(msg) {
+        var e = $("setupError");
+        if (!msg) { e.classList.add("hidden"); return; }
+        e.textContent = msg; e.classList.remove("hidden");
+      }
+      $("btnSetupSave").addEventListener("click", function () {
+        var name = $("inpRestName").value.trim();
+        var whats = $("inpRestWhats").value.trim();
+        var code = $("inpOwnerCode").value;
+        var code2 = $("inpOwnerCode2").value;
+        if (!name) return showSetupError("Digite o nome do restaurante.");
+        if (onlyDigits(whats).length < 10) return showSetupError("Digite o WhatsApp com DDD (ex.: 62 99999-9999).");
+        if (!code || code.length < 4) return showSetupError("O código do proprietário precisa de pelo menos 4 caracteres.");
+        if (code !== code2) return showSetupError("Os dois códigos não são iguais. Digite o mesmo código nos dois campos.");
+        showSetupError(null);
+        state.restaurant.name = name;
+        state.restaurant.whatsapp = whats;
+        state.ownerCode = code;
+        saveState();
+        session = { unlocked: true, role: "owner", who: "" };
+        activeTab = "dishes";
+        renderApp();
+        toast("Tudo pronto! Agora toque em “Adicionar prato” para cadastrar o primeiro prato.");
+        window.scrollTo(0, 0);
+      });
+
+      /* ---------- Desbloqueio / bloqueio ---------- */
+      function showUnlockError(msg) {
+        var e = $("unlockError");
+        if (!msg) { e.classList.add("hidden"); return; }
+        e.textContent = msg; e.classList.remove("hidden");
+      }
+      $("btnUnlockOpen").addEventListener("click", function () {
+        showUnlockError(null);
+        $("unlockCode").value = "";
+        $("unlockModal").classList.remove("hidden");
+        setTimeout(function () { $("unlockCode").focus(); }, 60);
+      });
+      $("btnUnlockCancel").addEventListener("click", function () { $("unlockModal").classList.add("hidden"); });
+      function tryUnlock() {
+        var code = $("unlockCode").value;
+        if (code && code === state.ownerCode) {
+          session = { unlocked: true, role: "owner", who: "" };
+        } else {
+          var found = null;
+          state.authorized.forEach(function (a) { if (a.code === code) found = a; });
+          if (!found) { showUnlockError("Código não reconhecido. Confira e tente de novo."); return; }
+          session = { unlocked: true, role: "authorized", who: found.name };
+        }
+        $("unlockModal").classList.add("hidden");
+        renderApp();
+        toast(session.role === "owner" ? "Edição liberada. Bem-vindo(a), proprietário(a)." : "Edição liberada para " + session.who + ".");
+      }
+      $("btnUnlock").addEventListener("click", tryUnlock);
+      $("unlockCode").addEventListener("keydown", function (e) { if (e.key === "Enter") tryUnlock(); });
+      $("btnLock").addEventListener("click", function () {
+        session = { unlocked: false, role: null, who: "" };
+        renderApp();
+        window.scrollTo(0, 0);
+        toast("Edição bloqueada. O cardápio voltou ao modo de visualização.");
+      });
+
+      /* ---------- Assistente de prato (tela cheia) ---------- */
+      var wiz = { editingId: null, photo: null, catSel: "" };
+      function updatePhotoZone() {
+        var img = $("wizPhotoImg");
+        if (wiz.photo) {
+          img.src = wiz.photo;
+          img.classList.remove("hidden");
+          $("pzIcon").classList.add("hidden");
+          $("pzText").textContent = "Foto pronta. Para trocar, escolha outra abaixo.";
+          $("btnPhotoRemove").classList.remove("hidden");
+        } else {
+          img.removeAttribute("src");
+          img.classList.add("hidden");
+          $("pzIcon").classList.remove("hidden");
+          $("pzText").textContent = "Nenhuma foto ainda. Escolha uma foto do prato:";
+          $("btnPhotoRemove").classList.add("hidden");
+        }
+      }
+      function renderWizCatChips() {
+        var box = $("wizCatChips");
+        box.innerHTML = "";
+        function addChip(label, value) {
+          var b = document.createElement("button");
+          b.type = "button";
+          b.className = "chip" + (wiz.catSel === value ? " selected" : "") + (value === "__new" ? " new-chip" : "");
+          b.textContent = label;
+          b.setAttribute("data-wiz-cat", value);
+          box.appendChild(b);
+        }
+        addChip("Sem categoria", "");
+        state.categories.forEach(function (c) { addChip(c.name, c.id); });
+        addChip("+ Nova categoria", "__new");
+        $("wizNewCatWrap").classList.toggle("hidden", wiz.catSel !== "__new");
+      }
+      $("wizCatChips").addEventListener("click", function (e) {
+        var b = e.target.closest("[data-wiz-cat]");
+        if (!b) return;
+        wiz.catSel = b.getAttribute("data-wiz-cat");
+        renderWizCatChips();
+        if (wiz.catSel === "__new") setTimeout(function () { $("wizNewCat").focus(); }, 40);
+      });
+      function showWizError(msg) {
+        var e = $("wizError");
+        if (!msg) { e.classList.add("hidden"); return; }
+        e.textContent = msg; e.classList.remove("hidden");
+        e.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+      function openWizard(dish) {
+        wiz.editingId = dish ? dish.id : null;
+        wiz.photo = dish ? (dish.photo || null) : null;
+        wiz.catSel = dish && dish.catId ? dish.catId : "";
+        $("wizTitle").textContent = dish ? "Editar prato" : "Novo prato";
+        $("wizName").value = dish ? dish.name : "";
+        $("wizDesc").value = dish ? (dish.desc || "") : "";
+        $("wizPrice").value = dish ? String(dish.price).replace(".", ",") : "";
+        $("wizNewCat").value = "";
+        $("btnWizSave").textContent = dish ? "Salvar alterações" : "Salvar prato";
+        $("btnWizDelete").classList.toggle("hidden", !dish);
+        showWizError(null);
+        $("wizForm").classList.remove("hidden");
+        $("wizDone").classList.add("hidden");
+        updatePhotoZone();
+        renderWizCatChips();
+        $("wizard").classList.remove("hidden");
+        document.body.style.overflow = "hidden";
+        $("wizard").scrollTop = 0;
+      }
+      function closeWizard() {
+        $("wizard").classList.add("hidden");
+        document.body.style.overflow = "";
+      }
+      $("btnAddDish").addEventListener("click", function () { openWizard(null); });
+      $("btnWizCancel").addEventListener("click", closeWizard);
+      $("btnPhotoCamera").addEventListener("click", function () { $("fileCamera").click(); });
+      $("btnPhotoGallery").addEventListener("click", function () { $("fileGallery").click(); });
+      $("btnPhotoRemove").addEventListener("click", function () { wiz.photo = null; updatePhotoZone(); });
+      function processPhotoFile(file) {
+        if (!file) return;
+        var reader = new FileReader();
+        reader.onload = function () {
+          var img = new Image();
+          img.onload = function () {
+            var max = 1080;
+            var scale = Math.min(1, max / Math.max(img.width, img.height));
+            var c = document.createElement("canvas");
+            c.width = Math.round(img.width * scale);
+            c.height = Math.round(img.height * scale);
+            c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+            try { wiz.photo = c.toDataURL("image/jpeg", 0.85); }
+            catch (err) { wiz.photo = reader.result; }
+            updatePhotoZone();
+          };
+          img.onerror = function () { wiz.photo = reader.result; updatePhotoZone(); };
+          img.src = reader.result;
+        };
+        reader.readAsDataURL(file);
+      }
+      $("fileCamera").addEventListener("change", function () { processPhotoFile(this.files && this.files[0]); this.value = ""; });
+      $("fileGallery").addEventListener("change", function () { processPhotoFile(this.files && this.files[0]); this.value = ""; });
+
+      function resolveWizardCategory() {
+        if (wiz.catSel === "__new") {
+          var name = $("wizNewCat").value.trim().replace(/\s+/g, " ");
+          if (!name) return { id: null };
+          var existing = findCatByName(name);
+          if (existing) { toast("A categoria “" + existing.name + "” já existia — o prato foi colocado nela."); return { id: existing.id }; }
+          var c = { id: uid(), name: name };
+          state.categories.push(c);
+          return { id: c.id };
+        }
+        return { id: wiz.catSel ? wiz.catSel : null };
+      }
+      $("btnWizSave").addEventListener("click", function () {
+        var name = $("wizName").value.trim();
+        var desc = $("wizDesc").value.trim();
+        var price = parsePrice($("wizPrice").value);
+        if (!name) return showWizError("Dê um nome ao prato.");
+        if (isNaN(price) || price <= 0) return showWizError("Informe o preço do prato (ex.: 39,90).");
+        showWizError(null);
+        var catId = resolveWizardCategory().id;
+        if (wiz.editingId) {
+          var d = dishById(wiz.editingId);
+          if (d) { d.name = name; d.desc = desc; d.price = price; d.photo = wiz.photo; d.catId = catId; }
+          $("wizDoneText").textContent = "“" + name + "” foi atualizado e já aparece no cardápio.";
+        } else {
+          state.dishes.push({ id: uid(), name: name, desc: desc, price: price, photo: wiz.photo, catId: catId });
+          $("wizDoneText").textContent = "“" + name + "” já aparece no cardápio.";
+        }
+        saveState();
+        renderDishList(); renderCatList(); renderMenu();
+        $("wizForm").classList.add("hidden");
+        $("wizDone").classList.remove("hidden");
+        $("wizard").scrollTop = 0;
+      });
+      $("btnWizDelete").addEventListener("click", function () {
+        var d = dishById(wiz.editingId);
+        if (!d) return;
+        openModal({
+          title: "Excluir prato",
+          text: "Excluir “" + d.name + "” do cardápio? Essa ação não pode ser desfeita.",
+          okLabel: "Excluir prato"
+        }).then(function (ok) {
+          if (!ok) return;
+          state.dishes = state.dishes.filter(function (x) { return x.id !== d.id; });
+          if (cart[d.id]) delete cart[d.id];
+          saveState();
+          closeWizard();
+          renderDishList(); renderMenu();
+          toast("Prato excluído.");
+        });
+      });
+      $("btnNextDish").addEventListener("click", function () {
+        var keepCat = wiz.catSel === "__new" ? "" : wiz.catSel;
+        openWizard(null);
+        wiz.catSel = keepCat;
+        renderWizCatChips();
+        setTimeout(function () { $("wizName").focus(); }, 60);
+      });
+      $("btnDoneList").addEventListener("click", function () {
+        closeWizard();
+        activeTab = "dishes";
+        renderTabs();
+        renderApp();
+      });
+
+      /* ---------- Configurações ---------- */
+      function renderConfig() {
+        if (session.role !== "owner") return;
+        $("cfgName").value = state.restaurant.name;
+        $("cfgWhats").value = state.restaurant.whatsapp;
+      }
+      $("btnCfgSave").addEventListener("click", function () {
+        var name = $("cfgName").value.trim();
+        var whats = $("cfgWhats").value.trim();
+        if (!name) { toast("O nome do restaurante não pode ficar vazio."); return; }
+        if (onlyDigits(whats).length < 10) { toast("Digite o WhatsApp com DDD."); return; }
+        state.restaurant.name = name;
+        state.restaurant.whatsapp = whats;
+        saveState(); renderApp();
+        toast("Dados do restaurante salvos.");
+      });
+      function renderAuthList() {
+        var box = $("authList");
+        box.innerHTML = "";
+        if (!state.authorized.length) {
+          box.innerHTML = '<p class="hint">Nenhuma pessoa autorizada ainda. Só o proprietário edita.</p>';
+          return;
+        }
+        state.authorized.forEach(function (a) {
+          var row = document.createElement("div");
+          row.className = "auth-row";
+          row.innerHTML = '<div class="row-main"><strong>' + esc(a.name) + '</strong><span>Código autorizado definido</span></div>' +
+            '<button type="button" class="mini-btn" data-auth-del="' + esc(a.code) + '">Remover</button>';
+          box.appendChild(row);
+        });
+      }
+      function showAuthError(msg) {
+        var e = $("authError");
+        if (!msg) { e.classList.add("hidden"); return; }
+        e.textContent = msg; e.classList.remove("hidden");
+      }
+      $("btnAuthAdd").addEventListener("click", function () {
+        var name = $("authName").value.trim();
+        var code = $("authCode").value.trim();
+        if (!name) return showAuthError("Digite o nome da pessoa.");
+        if (code.length < 4) return showAuthError("O código da pessoa precisa de pelo menos 4 caracteres.");
+        if (code === state.ownerCode) return showAuthError("Esse já é o código do proprietário. Escolha outro código para a pessoa.");
+        var dup = state.authorized.some(function (a) { return a.code === code; });
+        if (dup) return showAuthError("Esse código já está em uso por outra pessoa autorizada.");
+        showAuthError(null);
+        state.authorized.push({ name: name, code: code });
+        saveState();
+        $("authName").value = ""; $("authCode").value = "";
+        renderAuthList();
+        toast(name + " agora pode editar pratos e categorias com o código dela.");
+      });
+      $("authList").addEventListener("click", function (e) {
+        var del = e.target.closest("[data-auth-del]");
+        if (!del) return;
+        var code = del.getAttribute("data-auth-del");
+        var person = null;
+        state.authorized.forEach(function (a) { if (a.code === code) person = a; });
+        openModal({
+          title: "Remover autorização",
+          text: "Remover o acesso de " + (person ? person.name : "esta pessoa") + "? O código dela para de funcionar na hora.",
+          okLabel: "Remover acesso"
+        }).then(function (ok) {
+          if (!ok) return;
+          state.authorized = state.authorized.filter(function (a) { return a.code !== code; });
+          saveState(); renderAuthList();
+          toast("Autorização removida.");
+        });
+      });
+      $("btnCodeSave").addEventListener("click", function () {
+        var code = $("cfgNewCode").value;
+        if (!code || code.length < 4) { toast("O novo código precisa de pelo menos 4 caracteres."); return; }
+        var dup = state.authorized.some(function (a) { return a.code === code; });
+        if (dup) { toast("Esse código já é de uma pessoa autorizada. Escolha outro."); return; }
+        state.ownerCode = code;
+        saveState();
+        $("cfgNewCode").value = "";
+        toast("Código do proprietário trocado. Guarde bem o novo código.");
+      });
+
+      /* ---------- Compartilhar: link e QR Code ---------- */
+      function renderShare() {
+        $("shareLinkInput").value = state.shareLink || "";
+      }
+      function renderQR() {
+        var box = $("qrBox");
+        var link = (state.shareLink || "").trim();
+        box.innerHTML = "";
+        if (!link) {
+          box.innerHTML = '<p class="qr-placeholder">Salve o link do cardápio para gerar o QR Code aqui.</p>';
+          return;
+        }
+        if (typeof QRCode !== "undefined") {
+          new QRCode(box, { text: link, width: 220, height: 220, correctLevel: QRCode.CorrectLevel.M });
+        } else {
+          var img = document.createElement("img");
+          img.width = 220; img.height = 220;
+          img.alt = "QR Code do cardápio";
+          img.src = "https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=" + encodeURIComponent(link);
+          box.appendChild(img);
+        }
+      }
+      $("btnSaveLink").addEventListener("click", function () {
+        var link = $("shareLinkInput").value.trim();
+        if (link && !/^https?:\/\//i.test(link)) link = "https://" + link;
+        state.shareLink = link;
+        saveState();
+        renderQR();
+        toast(link ? "Link salvo e QR Code gerado." : "Link apagado.");
+      });
+      $("btnCopyLink").addEventListener("click", function () {
+        var link = (state.shareLink || $("shareLinkInput").value).trim();
+        if (!link) { toast("Salve o link do cardápio primeiro."); return; }
+        function done() { toast("Link copiado."); }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(link).then(done, function () { fallbackCopy(link); done(); });
+        } else { fallbackCopy(link); done(); }
+      });
+      function fallbackCopy(text) {
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed"; ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); } catch (e) {}
+        document.body.removeChild(ta);
+      }
+      $("btnDownloadQR").addEventListener("click", function () {
+        var canvas = $("qrBox").querySelector("canvas");
+        var img = $("qrBox").querySelector("img");
+        var url = null;
+        if (canvas) { try { url = canvas.toDataURL("image/png"); } catch (e) {} }
+        if (!url && img && img.src && img.src.indexOf("data:") === 0) url = img.src;
+        if (!url) { toast("Gere o QR Code primeiro (salve o link)."); return; }
+        var a = document.createElement("a");
+        a.href = url;
+        a.download = "qr-code-cardapio.png";
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+      });
+
+      /* ---------- Cópia de segurança / apagar tudo ---------- */
+      $("btnExport").addEventListener("click", function () {
+        var blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement("a");
+        a.href = url;
+        a.download = "cardapio-copia-de-seguranca.json";
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
+        toast("Cópia baixada. Guarde o arquivo em local seguro.");
+      });
+      $("btnImportOpen").addEventListener("click", function () { $("importFile").click(); });
+      $("importFile").addEventListener("change", function () {
+        var file = this.files && this.files[0];
+        this.value = "";
+        if (!file) return;
+        var reader = new FileReader();
+        reader.onload = function () {
+          try {
+            var s = JSON.parse(reader.result);
+            if (!s || !s.restaurant || !Array.isArray(s.dishes) || !Array.isArray(s.categories) || !s.ownerCode) throw new Error("invalid");
+            if (!Array.isArray(s.authorized)) s.authorized = [];
+            if (typeof s.shareLink !== "string") s.shareLink = "";
+            state = s;
+            cart = {};
+            saveState();
+            session = { unlocked: true, role: "owner", who: "" };
+            renderApp();
+            toast("Cópia restaurada com sucesso.");
+          } catch (e) {
+            toast("Esse arquivo não é uma cópia válida do cardápio.");
+          }
+        };
+        reader.readAsText(file);
+      });
+      $("btnWipe").addEventListener("click", function () {
+        openModal({
+          title: "Apagar tudo e recomeçar",
+          text: "Isso apaga o restaurante, todos os pratos, categorias, códigos e o link salvos neste aparelho. O template volta ao estado vazio, como veio. Não dá para desfazer.",
+          okLabel: "Apagar tudo"
+        }).then(function (ok) {
+          if (!ok) return;
+          try { localStorage.removeItem(STORE_KEY); } catch (e) {}
+          state = freshState();
+          cart = {};
+          session = { unlocked: false, role: null, who: "" };
+          $("inpRestName").value = ""; $("inpRestWhats").value = "";
+          $("inpOwnerCode").value = ""; $("inpOwnerCode2").value = "";
+          renderApp();
+          window.scrollTo(0, 0);
+          toast("Template zerado, pronto para configurar de novo.");
+        });
+      });
+
+      /* ---------- Início ---------- */
+      renderApp();
+    </script>
+  </body>
+</html>
